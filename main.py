@@ -1,4 +1,5 @@
 import pygame
+import sys
 from constants import *
 from logger import log_state
 from logger import log_event
@@ -27,6 +28,11 @@ def main():
                 return
 
         updatable.update(dt)
+        for sprite in asteroids:
+            if sprite.collides_with(game_player):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
         screen.fill("black")
         for sprite in drawable:
             sprite.draw(screen)
