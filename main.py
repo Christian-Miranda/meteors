@@ -1,6 +1,7 @@
 import pygame
 from constants import *
 from logger import log_state
+from logger import log_event
 from player import Player
 from asteroidfield import AsteroidField
 from asteroid import Asteroid
