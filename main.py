@@ -38,9 +38,9 @@ def main():
                 sys.exit()
         for sprite in asteroids:
             for bullet in shots:
-                if sprite.collides_with(sprite):
+                if sprite.collides_with(bullet):
                     log_event("asteroid_shot")
-                    sprite.kill()
+                    sprite.split()
                     bullet.kill()
         screen.fill("black")
         for sprite in drawable:
